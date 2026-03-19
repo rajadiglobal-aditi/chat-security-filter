@@ -3,7 +3,11 @@
   "displayName": "Chat Security Filter",
   "description": "Filters sensitive information (credentials, infrastructure details) from AI chat messages",
   "version": "0.1.0",
-  "publisher": "your-publisher-name",
+  "publisher": "RajadiGlobalPrivateLimited",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rajadiglobal-aditi/chat-security-filter.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },
@@ -17,9 +21,6 @@
     "copilot",
     "credentials",
     "filter"
-  ],
-  "activationEvents": [
-    "onLanguage:*"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -74,7 +75,11 @@
         },
         "chatSecurityFilter.detectionLevel": {
           "type": "string",
-          "enum": ["low", "medium", "high"],
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
           "default": "medium",
           "description": "Detection sensitivity level"
         }
