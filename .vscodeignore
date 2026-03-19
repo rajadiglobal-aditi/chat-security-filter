@@ -8,3 +8,8 @@ vsc-extension-quickstart.md
 **/.eslintrc.json
 **/*.map
 **/*.ts
+EXAMPLES.md
+DEVELOPMENT.md
+QUICK_TEST_GUIDE.md
+MULTI_CLOUD_QUICK_TEST.md
+setup.ps1
