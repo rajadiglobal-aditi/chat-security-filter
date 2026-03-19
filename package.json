@@ -1,0 +1,101 @@
+{
+  "name": "chat-security-filter",
+  "displayName": "Chat Security Filter",
+  "description": "Filters sensitive information (credentials, infrastructure details) from AI chat messages",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "chat",
+    "copilot",
+    "credentials",
+    "filter"
+  ],
+  "activationEvents": [
+    "onLanguage:*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "chat-security-filter.secure-chat",
+        "name": "secure",
+        "fullName": "Secure Chat",
+        "description": "AI chat with automatic credential filtering and security scanning",
+        "isSticky": false,
+        "commands": [
+          {
+            "name": "scan",
+            "description": "Scan text for sensitive information without sending to AI"
+          },
+          {
+            "name": "configure",
+            "description": "Configure security filter settings"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "chatSecurityFilter.toggleFilter",
+        "title": "Toggle Security Filter",
+        "category": "Security Filter"
+      },
+      {
+        "command": "chatSecurityFilter.showSettings",
+        "title": "Show Security Settings",
+        "category": "Security Filter"
+      }
+    ],
+    "configuration": {
+      "title": "Chat Security Filter",
+      "properties": {
+        "chatSecurityFilter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic security filtering"
+        },
+        "chatSecurityFilter.blockOnDetection": {
+          "type": "boolean",
+          "default": false,
+          "description": "Block messages with detected credentials (vs. auto-redact)"
+        },
+        "chatSecurityFilter.showNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications when credentials are detected"
+        },
+        "chatSecurityFilter.detectionLevel": {
+          "type": "string",
+          "enum": ["low", "medium", "high"],
+          "default": "medium",
+          "description": "Detection sensitivity level"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {}
+}
